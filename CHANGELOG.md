@@ -5,6 +5,14 @@
 
 ## [Unreleased]
 
+## [2.2.0] - 2026-12-02
+
+### Changed
+- `synapse-sdk` 핀 `2026.2.10` → `2026.2.48` (SYN-8336). 플러그인 코드 변경은 없다.
+  - SDK 2026.2.48(SYN-8336): 한 회차에 내용이 같은 파일이 둘 있으면 하나만 올리고 나머지는 건너뜀으로 보고한다(`LOCAL_DUPLICATES_SKIPPED`, `data_files` metric 의 `skipped`). backend 가 이 회차에서 앞서 만든 유닛에 합친 입력은 유닛 생성이 아니라 합쳐짐으로 센다(결과 `merged_data_units`, `data_units` metric 의 `merged`, 로그 `DATA_UNIT_MERGED`). 중복 판정은 primary 파일의 checksum 만 본다.
+  - SDK 2026.2.16(SYN-7914): 업로드 content guard 가 스크립트가 든 텍스트·확장자와 시그니처가 다른 파일·실행 파일·민감 파일이 든 그룹을 전송 전에 제외하고 joblog 에 `UNSAFE_FILE_CONTENT`·`UNSAFE_FILES_EXCLUDED` 를 남긴다.
+  - 사이의 나머지 버전은 학습·Serve·to_task·export·`plugin check` 변경이고, 업로드 경로 변경은 없다.
+
 ## [2.1.8] - 2026-12-02
 
 ### Fixed
